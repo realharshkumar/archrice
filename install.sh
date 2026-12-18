@@ -14,3 +14,5 @@ yay -S --needed --noconfirm $(cat packages/aur.txt)
 mkdir -p ~/Pictures/Screenshots
 rm -f ~/.bashrc ~/.bash_profile   # remove defaults so stow can link ours
 stow -t ~ home
+
+awww img ~/Pictures/wallpapers/tux.png
