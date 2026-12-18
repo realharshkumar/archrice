@@ -2,6 +2,7 @@ alsa-utils
 awww
 base
 base-devel
+bat
 bc
 blueman
 brightnessctl
@@ -11,11 +12,13 @@ cpp-httplib
 ctags
 discord
 docker
+docker-buildx
 docker-compose
 dolphin
 efibootmgr
 extension-manager
 firefox
+fuse2
 gdm
 git
 gnome-calendar
@@ -43,6 +46,7 @@ mesa
 mpv
 nano
 nautilus
+ncdu
 neovim
 network-manager-applet
 networkmanager
@@ -54,12 +58,14 @@ noto-fonts-emoji
 npm
 os-prober
 pavucontrol
+pgvector
 pipewire
 pipewire-pulse
 polkit-kde-agent
 postgresql
 python-pip
 rofi
+rust
 slurp
 sof-firmware
 sqlitebrowser

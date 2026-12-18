@@ -1,0 +1,17 @@
+#!/bin/bash
+NAME="maxplancklength"
+EMAIL="discordharshkumar@gmail.com"
+GH_USER="maxplancklength"
+
+git config user.name "maxplancklength"
+git config user.email "discordharshkumar@gmail.com"
+
+REPO=${1:-$(basename -s .git "$(git remote get-url origin 2>/dev/null)")}
+URL="https://$GH_USER@github.com/$GH_USER/$REPO.git"
+
+if git remote get-url origin &>/dev/null; then
+  git remote set-url origin "$URL"
+else
+  git remote add origin "$URL"
+fi
+git remote -v
