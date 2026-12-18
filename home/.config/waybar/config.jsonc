@@ -1,9 +1,12 @@
 {
-    "layer": "top",
-    "position": "right",
-    "width": 64,
+    "layer": "overlay",
+    "position": "top",
+    "height": 15,
     "margin": 0,
+    "start_hidden": true,
     "spacing": 0,
+    "exclusive": false,
+    "start_hidden": true, 
 
     "modules-left": ["clock"],
     "modules-center": ["wlr/taskbar"],
@@ -20,14 +23,14 @@
     ],
 
     "clock": {
-        "format": "{0:%a}\n{0:%d}\n{0:%b}\n\n{0:%H}\n{0:%M}",
+        "format": "{0:%a} {0:%d} {0:%b} {0:%H}:{0:%M}",
         "tooltip-format": "<tt>{calendar}</tt>",
         "on-click": "gnome-calendar"
     },
 
     "wlr/taskbar": {
         "format": "{icon}",
-        "icon-size": 24,
+        "icon-size": 20,
         "tooltip-format": "{title}",
         "on-click": "activate",
         "on-click-middle": "close"

@@ -42,11 +42,18 @@ local menu        = "rofi -show drun"
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
 
 hl.on("hyprland.start", function()
-       hl.exec_cmd("waybar")
        hl.exec_cmd("awww-daemon")
+       hl.exec_cmd("waybar")
        hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
        hl.exec_cmd("mako")
 end)
+
+hl.bind("SUPER + B", hl.dsp.exec_cmd("pkill -SIGUSR1 waybar"))
+hl.layer_rule({
+    match = { namespace = "waybar" },
+    animation = "slide top",
+})
+
 
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -357,39 +364,5 @@ hl.window_rule({
 
    no_focus = true,
 })
-
--- Layer rules also return a handle.
--- local overlayLayerRule = hl.layer_rule({
---     name  = "no-anim-overlay",
---     match = { namespace = "^my-overlay$" },
---     no_anim = true,
--- })
--- overlayLayerRule:set_enabled(false)
-
--- Hyprland-run windowrule
-
-hl.window_rule({
-   name  = "float-all",
-   match = { class = ".*" },
-   float = true,
-   size = c.win_size,
-   center = true,
-})
-
-local floatMode = true
-
-hl.bind(mainMod .. " + F", function()
-	floatMode = not floatMode
-	local action = floatMode and "set" or "unset"
-	for _, w in ipairs(hl.get_windows()) do
-		hl.dispatch(hl.dsp.window.float({ action = action, window = "address:" .. w.address }))
-	end
-end)
-
-hl.on("window.open", function(w)
-	if not floatMode then
-		hl.dispatch(hl.dsp.window.float({ action = "unset", window = "address:" .. w.address }))
-	end
-end)
 
 hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | tee "$HOME/Pictures/Screenshots/$(date +%s).png" | wl-copy'))
